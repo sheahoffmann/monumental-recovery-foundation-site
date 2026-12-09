@@ -11,6 +11,7 @@ step). If you add a new public file at the top level, add it to the `command` in
 index.html                 Home
 story.html                 Story
 taste-of-recovery.html     Taste of Recovery 2027 gala page, UNLISTED: noindex, not linked anywhere (3D trophy: assets/event/, three.js in assets/vendor/)
+chef-invitation.html       Chef invitation for Taste of Recovery, UNLISTED: send as chef-invitation.html?to=Name&program=Program (assets/event/invite.*)
 torapp/                    Taste of Recovery guest app (installable web app, /torapp/), UNLISTED. See "Gala guest app" below
 supabase/                  Guest app database setup (schema.sql) and test-data reset (reset-test-data.sql); not published
 donate.html                Donate (Stripe Checkout)

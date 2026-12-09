@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Unlisted: sent directly to invited chefs. Not in the nav, footers, or sitemap. -->
+<meta name="theme-color" content="#0b0f1c">
+<title>You're Invited | Taste of Recovery 2027</title>
+<meta name="description" content="An invitation to compete at Taste of Recovery 2027: ten chefs, ten blind courses, one hundred guests, one trophy. June 16–18, 2027 at Recovery Nexus, Colorado Springs.">
+<meta property="og:title" content="Chef, you're invited: Taste of Recovery 2027">
+<meta property="og:description" content="Ten chefs. Ten blind courses. One hundred guests. One trophy. June 16–18, 2027 in Colorado Springs.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://monumentalrecovery.org/assets/logo-tagline.png">
+<meta property="og:site_name" content="Monumental Recovery Foundation">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-512.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/event/invite.css">
+<link rel="modulepreload" href="assets/vendor/three.module.min.js">
+</head>
+<body>
+
+<!-- The sealed envelope. Opening it reveals the invitation underneath. -->
+<div class="envelope-screen" id="envelope-screen">
+  <div class="envelope-wrap">
+    <p class="env-k">Monumental Recovery Foundation</p>
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-letter">
+        <p class="mono">Taste of Recovery · 2027</p>
+        <p class="env-letter-big">You're invited<br>to compete.</p>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <button type="button" class="env-seal" id="env-open" aria-label="Open your invitation">
+        <span>T<i>·</i>R</span>
+      </button>
+    </div>
+    <p class="env-to">For <span id="env-name">the chef</span></p>
+    <p class="env-hint mono">Tap the seal to open</p>
+  </div>
+  <div class="sparks" id="sparks" aria-hidden="true"></div>
+</div>
+
+<main id="main">
+
+  <!-- Hero ---------------------------------------------------------------- -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="mono gold"><span class="dot"></span>An invitation · June 16–18, 2027</p>
+        <h1><span class="t-small">Taste of</span><span class="t-big">Recovery</span></h1>
+        <p class="lede"><span id="hero-name">Chef</span>, we'd be honored to have you cook.</p>
+        <p class="body">Ten chefs from treatment programs across the country. Ten courses, served blind to one hundred guests. One trophy, and your name engraved on it for good.</p>
+        <div class="countdown" id="countdown" aria-label="Time until gala night"></div>
+        <div class="hero-cta">
+          <a class="btn btn-silver" href="#accept">Accept the invitation</a>
+          <a class="btn btn-ghost" href="#engrave">See your name on it</a>
+        </div>
+      </div>
+      <div class="trophy-box" id="trophy" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- The letter ------------------------------------------------------------ -->
+  <section class="letter-wrap">
+    <div class="wrap">
+      <article class="letter reveal">
+        <p class="mono gold">Dear <span id="letter-name">Chef</span>,</p>
+        <p>In every good treatment program there's a kitchen, and in that kitchen is someone cooking three meals a day for people at the hardest point of their lives. It's skilled, steady, caring work, and it rarely gets a spotlight.</p>
+        <p><strong>Taste of Recovery is that spotlight.</strong> On June 17, 2027, ten chefs from the recovery field will cook for a room full of the people who know exactly what they do. We'd love for you to be one of them.</p>
+        <p>Every dollar raised funds scholarships for men who need extended addiction treatment but can't afford it.</p>
+        <p class="sig">With gratitude,<br><em>The Monumental Recovery Foundation</em></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- How it works ---------------------------------------------------------- -->
+  <section>
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="mono gold">01 · The format</p>
+        <h2>No names. No politics.<br>Just the plate.</h2>
+      </div>
+      <ol class="steps reveal">
+        <li><span>A</span><h3>Draw a course</h3><p>Each chef is assigned one of ten courses by draw, from amuse-bouche to dessert.</p></li>
+        <li><span>B</span><h3>Cook it blind</h3><p>You cook your course for all one hundred guests. Plates go out with no name and no program attached.</p></li>
+        <li><span>C</span><h3>The room votes</h3><p>Every guest casts one vote for their favorite plate. Then the chefs are unmasked.</p></li>
+        <li><span>D</span><h3>One name, forever</h3><p>The winner is engraved on the permanent trophy and takes the traveling trophy home for a year.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Draw a course --------------------------------------------------------- -->
+  <section class="draw-wrap">
+    <div class="wrap draw-grid">
+      <div class="reveal">
+        <p class="mono gold">02 · Try your luck</p>
+        <h2>Which course<br>will you draw?</h2>
+        <p class="body">The real draw happens closer to the event. Until then, here's a taste.</p>
+      </div>
+      <div class="draw reveal">
+        <div class="draw-window" aria-live="polite">
+          <span class="draw-n mono" id="draw-n">??</span>
+          <span class="draw-course" id="draw-course">Ten courses</span>
+        </div>
+        <button type="button" class="btn btn-silver btn-block" id="draw-btn">Draw a course</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engrave your name ----------------------------------------------------- -->
+  <section id="engrave" class="engrave-wrap">
+    <div class="wrap engrave-grid">
+      <div class="trophy-box trophy-box-sm" id="trophy-engrave" aria-hidden="true"></div>
+      <div class="reveal">
+        <p class="mono gold">03 · The trophy</p>
+        <h2>Picture your name<br>on the plate.</h2>
+        <p class="body">The permanent trophy lives at Recovery Nexus. Each year the winning chef and their program are engraved on its base.</p>
+        <form class="engrave-form" id="engrave-form" novalidate>
+          <label for="eng-name">Your name</label>
+          <input id="eng-name" name="name" maxlength="28" autocomplete="name" placeholder="Chef Jane Smith">
+          <label for="eng-program">Your program</label>
+          <input id="eng-program" name="program" maxlength="28" placeholder="Your treatment program">
+          <button class="btn btn-silver btn-block">Engrave it</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- The weekend ------------------------------------------------------------ -->
+  <section>
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="mono gold">04 · The weekend</p>
+        <h2>Three days in<br>Colorado Springs.</h2>
+      </div>
+      <div class="days reveal">
+        <article>
+          <p class="mono gold">Wed · June 16</p>
+          <h3>Arrive &amp; prep</h3>
+          <ul>
+            <li>Fly in and settle in</li>
+            <li>Source and shop for your course</li>
+            <li>Start anything that needs time: stocks, cures, doughs, ferments</li>
+          </ul>
+        </article>
+        <article class="day-hl">
+          <p class="mono gold">Thu · June 17</p>
+          <h3>Cook &amp; compete</h3>
+          <ul>
+            <li>All day in the kitchen at Recovery Nexus</li>
+            <li>Evening: the gala, ten blind courses</li>
+            <li>The vote, the reveal, the trophy</li>
+          </ul>
+        </article>
+        <article>
+          <p class="mono gold">Fri · June 18</p>
+          <h3>Travel home</h3>
+          <ul>
+            <li>Head home with a curated gift bag</li>
+            <li>And, for one of you, a trophy</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Your entry ---------------------------------------------------------- -->
+  <section id="accept" class="entry-wrap">
+    <div class="wrap">
+      <div class="entry reveal">
+        <div class="entry-head">
+          <p class="mono gold">05 · Your entry</p>
+          <p class="price">$2,500</p>
+          <p class="mono">per program · only 10 spots</p>
+        </div>
+        <ul class="entry-list">
+          <li><b>Your chef in the competition</b>, cooking one of the ten courses</li>
+          <li><b>Facility sponsorship</b> for your program</li>
+          <li><b>A custom apron</b> with your program's logo</li>
+          <li><b>Three gala tickets</b>: one for your chef and two for guests, at no additional cost</li>
+          <li><b>A shot at the trophy</b> and your name on it for good</li>
+        </ul>
+        <p class="fine">Extra guest seats are $500 each. Morning golf is a separate paid entry, and hole sponsorships are $500.</p>
+        <div class="entry-cta">
+          <a class="btn btn-silver btn-lg" id="accept-btn" href="contact.html?reason=event">Accept the invitation</a>
+          <a class="btn btn-ghost" href="taste-of-recovery.html">See the full event</a>
+        </div>
+        <p class="fine">Questions? Write to <a href="mailto:give@monumentalrecovery.org?subject=Taste%20of%20Recovery%20chef%20invitation">give@monumentalrecovery.org</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <img src="assets/logo-creme.png" alt="Monumental Recovery Foundation" width="680" height="157">
+      <p>Taste of Recovery 2027 · Recovery Nexus, 15790 Kingswood Drive, Colorado Springs, CO 80921</p>
+      <p>Proceeds fund Monumental Recovery Foundation scholarships for men seeking extended addiction treatment. 501(c)(3) status pending.</p>
+    </div>
+  </footer>
+</main>
+
+<script type="module" src="assets/event/invite.js"></script>
+</body>
+</html>
