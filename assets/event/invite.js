@@ -105,7 +105,7 @@ $("#engrave-form").addEventListener("submit", (e) => {
 });
 
 /* Draw a course ------------------------------------------------------------------ */
-const COURSES = ["Amuse-bouche", "Crudo", "Soup", "Salad", "Pasta", "Vegetable", "Fish", "Intermezzo", "Main", "Dessert"];
+const COURSES = Array.from({ length: 10 }, (_, i) => "Course " + (i + 1));
 const win = $(".draw-window");
 const btn = $("#draw-btn");
 btn.addEventListener("click", () => {
@@ -115,7 +115,7 @@ btn.addEventListener("click", () => {
   win.classList.add("is-spinning");
   const final = Math.floor(Math.random() * COURSES.length);
   const show = (i) => {
-    $("#draw-n").textContent = "Course " + String(i + 1).padStart(2, "0");
+    $("#draw-n").textContent = "Your course";
     $("#draw-course").textContent = COURSES[i];
   };
   let i = Math.floor(Math.random() * COURSES.length);

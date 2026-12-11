@@ -28,11 +28,11 @@ export const SCHEDULE = [
     ],
   },
   {
-    id: "thu", date: "2027-06-17", label: "Thu · Jun 17", name: "Golf & gala",
+    id: "thu", date: "2027-06-17", label: "Thu · Jun 17", name: "Gala day",
     items: [
-      { start: "08:00", end: "13:00", when: "8:00 AM", title: "Golf tournament", body: "Tee off together, with closest-to-the-pin and longest-drive contests on the course." },
+      { start: "08:00", end: "13:00", when: "Morning", title: "Optional golf outing", body: "For guests who'd like to play. Details are shared with ticket holders." },
       { start: "08:00", end: "17:30", when: "All day", title: "Chefs in the kitchen", body: "All ten chefs are at Recovery Nexus preparing their courses." },
-      { start: "13:00", end: "17:30", when: "Afternoon", title: "Back to the hotel", body: "A short break after golf to rest and change into black tie." },
+      { start: "13:00", end: "17:30", when: "Afternoon", title: "Back to the hotel", body: "A break to rest and change into black tie." },
       { start: "18:00", end: "19:00", when: "6:00 PM", title: "Doors open · silent auction opens", body: "Find your seat, browse the lots, and place your first bids from this app.", highlight: true },
       { start: "19:00", end: "21:30", when: "7:00 PM", title: "Ten blind courses", body: "Plates arrive with no name attached. Taste, take notes, and save your vote for the end.", highlight: true },
       { start: "21:00", end: "21:30", when: "9:00 PM", title: "Silent auction closes", body: "Final bids. Winners get a text and a Pay button in the app." },
@@ -49,10 +49,7 @@ export const SCHEDULE = [
   },
 ];
 
-export const COURSES = [
-  "Amuse-bouche", "Crudo", "Soup", "Salad", "Pasta",
-  "Vegetable", "Fish", "Intermezzo", "Main", "Dessert",
-].map((name, i) => ({ no: i + 1, name }));
+export const COURSES = Array.from({ length: 10 }, (_, i) => ({ no: i + 1, name: "Course " + (i + 1) }));
 
 /* Chefs. `course` is secret until the reveal: the app only shows it once an
    admin reveals the results. Bios and photos are placeholders. */
@@ -70,16 +67,15 @@ export const CHEFS = [
 ];
 
 /* Silent auction. Amounts in whole dollars. `start` is the opening bid,
-   `step` the minimum raise. Values and photos are placeholders. */
+   `step` the minimum raise. Values and photos are placeholders. A lot with
+   `hidden: true` stays out of the app. Keep supabase/schema.sql's lots in step. */
 export const LOTS = [
-  { id: "lot-01", no: 1, title: "Vermejo Park Ranch", where: "New Mexico", feature: true, start: 2500, step: 250, value: "", body: "A multi-night stay at Ted Turner's 550,000-acre private luxury guest ranch." },
-  { id: "lot-02", no: 2, title: "Duck & goose hunt", where: "Northern California", start: 750, step: 50, value: "", body: "A guided waterfowl hunt." },
-  { id: "lot-03", no: 3, title: "Guided fly fishing", where: "Arkansas", start: 500, step: 50, value: "", body: "A guided day on the water." },
-  { id: "lot-04", no: 4, title: "Guided fly fishing", where: "Taos, New Mexico", start: 500, step: 50, value: "", body: "A guided day on the water." },
-  { id: "lot-05", no: 5, title: "Guided fly fishing", where: "Virginia", start: 500, step: 50, value: "", body: "A guided day on the water." },
-  { id: "lot-06", no: 6, title: "Whitewater rafting", where: "Colorado", start: 400, step: 25, value: "", body: "Hosted by Adventure Recovery." },
-  { id: "lot-07", no: 7, title: "Surfing experience", where: "", start: 400, step: 25, value: "", body: "Hosted by Waves to Recovery." },
-  { id: "lot-08", no: 8, title: "Denver Broncos tickets", where: "Denver", start: 300, step: 25, value: "", body: "Game-day seats." },
+  { id: "lot-01", no: 1, title: "Duck & goose hunt", where: "Northern California", start: 750, step: 50, value: "", body: "A guided waterfowl hunt." },
+  { id: "lot-02", no: 2, title: "Guided fly fishing", where: "Arkansas", start: 500, step: 50, value: "", body: "A guided day on the water." },
+  { id: "lot-03", no: 3, title: "Whitewater rafting", where: "Colorado", start: 400, step: 25, value: "", body: "A day on the river." },
+  { id: "lot-04", no: 4, title: "Denver Broncos tickets", where: "Colorado", start: 300, step: 25, value: "", body: "Game-day seats." },
+  { id: "lot-05", no: 5, title: "Guided surfing experience", where: "California", start: 400, step: 25, value: "", body: "A guided day in the waves." },
+  { id: "lot-06", no: 6, title: "To be announced", where: "", start: 250, step: 25, value: "", body: "One more lot is on its way.", hidden: true },   // hidden: not shown or biddable in the app until it's filled in
 ];
 
 export const FEEDBACK = [

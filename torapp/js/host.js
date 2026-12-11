@@ -72,7 +72,7 @@ export function hostHtml() {
       <section class="card host-step hl">
         <div class="host-h"><p class="mono gold">3 · The reveal</p>${s.reveal ? `<span class="tag now">Revealed</span>` : ""}</div>
         ${s.reveal ? `
-          <p class="mono" style="margin:6px 0 0">Course ${s.reveal.course} · ${esc(COURSES[s.reveal.course - 1].name)}</p>
+          <p class="mono" style="margin:6px 0 0">${esc(COURSES[s.reveal.course - 1].name)}</p>
           <h2 style="margin:4px 0 2px">${esc((chefFor(s.reveal.course) || {}).name || "Course " + s.reveal.course)}</h2>
           <p style="margin:0 0 8px">${esc((chefFor(s.reveal.course) || {}).program || "")}</p>
           <p class="dim">Every phone now shows the engraved trophy and the full results.</p>
@@ -83,7 +83,7 @@ export function hostHtml() {
             <thead><tr><th></th><th>Dish</th><th>Chef · facility</th><th class="num">Votes</th></tr></thead>
             <tbody>${[...tally].sort((a, b) => b.votes - a.votes || a.no - b.no).map((r) => `
               <tr><td><input type="radio" name="pick" value="${r.no}" ${revealPick === r.no ? "checked" : ""} aria-label="Choose course ${r.no}"></td>
-              <td>${r.no}. ${esc(r.name)}</td><td>${esc((chefFor(r.no) || {}).name || "")}<br><span class="fine">${esc((chefFor(r.no) || {}).program || "")}</span></td><td class="num">${r.votes}</td></tr>`).join("")}
+              <td>${esc(r.name)}</td><td>${esc((chefFor(r.no) || {}).name || "")}<br><span class="fine">${esc((chefFor(r.no) || {}).program || "")}</span></td><td class="num">${r.votes}</td></tr>`).join("")}
             </tbody></table></div>
           <button class="big-btn gold" style="margin-top:12px" data-reveal ${revealPick ? "" : "disabled"}>Reveal the winner</button>
           ${!revealPick ? `<p class="fine" style="margin:8px 0 0">No votes yet. Pick a course to reveal it anyway.</p>` : ""}`}
@@ -209,7 +209,7 @@ export function bindHost(root, toast, onSignOut) {
     if (t.hasAttribute("data-reveal")) {
       const chef = chefFor(revealPick);
       const who = chef ? `${chef.name}${chef.program ? " (" + chef.program + ")" : ""}` : "course " + revealPick;
-    if (!confirm(`Reveal ${who}, course ${revealPick}: ${COURSES[revealPick - 1].name}, as the 2027 champion? Every guest's phone updates immediately.`)) return;
+    if (!confirm(`Reveal ${who}, ${COURSES[revealPick - 1].name}, as the 2027 champion? Every guest's phone updates immediately.`)) return;
       const course = revealPick;
       manualPick = null;
       run(() => api.admin.setState({ reveal: { course, at: new Date().toISOString() } }), "Revealed. The trophy is engraving on every phone.");

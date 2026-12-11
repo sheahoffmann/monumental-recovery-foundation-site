@@ -320,7 +320,7 @@ export function eventState() {
 
 export function lots() {
   const uid = cache.guest ? cache.guest.id : null;
-  return LOTS.map((base) => {
+  return LOTS.filter((l) => !l.hidden).map((base) => {
     const rule = cache.rules[base.id] || {};
     const l = { ...base, start: rule.start_bid || base.start, step: rule.step || base.step };
     const bids = cache.bids.filter((b) => b.lot_id === l.id).sort((a, b) => b.amount - a.amount || a.created_at.localeCompare(b.created_at));

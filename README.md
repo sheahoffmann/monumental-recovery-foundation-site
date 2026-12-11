@@ -93,16 +93,6 @@ To make it public:
 3. Add it to `sitemap.xml`.
 4. Remove `hidden` from the `event` option in `contact.html`.
 
-### Golf hole sponsorships (Taste of Recovery page)
-Each hole on `taste-of-recovery.html` is a button. Clicking an open hole asks for the
-sponsoring facility, then `create-checkout-session` (with `kind: "hole"`) starts a $500
-Stripe Checkout. The hole number and facility are saved as metadata on the payment and
-shown in the payment description, so they appear in the Stripe dashboard and on the
-checkout page. `netlify/functions/golf-holes.js` asks Stripe which holes have a
-succeeded payment, and the page turns those gold and disables them. Stripe is the only
-record: to free a hole up again, refund the payment in Stripe. Uses the same
-`STRIPE_SECRET_KEY`; nothing else to set up.
-
 ### Fees and the nonprofit rate
 You'll start on Stripe's standard rate. Stripe offers a discounted nonprofit rate, but
 eligibility requires tax documentation confirming nonprofit status and at least 80% of

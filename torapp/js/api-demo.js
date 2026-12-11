@@ -149,7 +149,7 @@ export function eventState() {
 export function lots() {
   const db = load();
   const guest = me();
-  return LOTS.map((lot) => {
+  return LOTS.filter((l) => !l.hidden).map((lot) => {
     const bids = db.bids.filter((b) => b.lotId === lot.id).sort((a, b) => b.amount - a.amount || a.at.localeCompare(b.at));
     const top = bids[0] || null;
     const high = top ? { amount: top.amount, paddle: (db.guests[top.guestId] || {}).paddle, guestId: top.guestId } : null;

@@ -54,15 +54,17 @@ create table if not exists public.lots (
   step      int  not null check (step > 0)
 );
 insert into public.lots (id, no, title, start_bid, step) values
-  ('lot-01', 1, 'Vermejo Park Ranch',     2500, 250),
-  ('lot-02', 2, 'Duck & goose hunt',       750,  50),
-  ('lot-03', 3, 'Guided fly fishing (Arkansas)', 500, 50),
-  ('lot-04', 4, 'Guided fly fishing (Taos)',     500, 50),
-  ('lot-05', 5, 'Guided fly fishing (Virginia)', 500, 50),
-  ('lot-06', 6, 'Whitewater rafting',      400,  25),
-  ('lot-07', 7, 'Surfing experience',      400,  25),
-  ('lot-08', 8, 'Denver Broncos tickets',  300,  25)
-on conflict (id) do nothing;
+  ('lot-01', 1, 'Duck & goose hunt (Northern California)', 750, 50),
+  ('lot-02', 2, 'Guided fly fishing (Arkansas)',           500, 50),
+  ('lot-03', 3, 'Whitewater rafting (Colorado)',           400, 25),
+  ('lot-04', 4, 'Denver Broncos tickets',                  300, 25),
+  ('lot-05', 5, 'Guided surfing experience (California)',  400, 25),
+  ('lot-06', 6, 'To be announced',                         250, 25)
+on conflict (id) do update set no = excluded.no, title = excluded.title, start_bid = excluded.start_bid, step = excluded.step;
+-- Lots no longer offered (only removed while nobody has bid on them).
+delete from public.lots l where l.id in ('lot-07', 'lot-08')
+  and not exists (select 1 from public.bids b where b.lot_id = l.id)
+  and not exists (select 1 from public.lots_paid p where p.lot_id = l.id);
 
 create table if not exists public.bids (
   id         bigint generated always as identity primary key,

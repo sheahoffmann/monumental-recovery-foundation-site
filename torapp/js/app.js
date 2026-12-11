@@ -219,7 +219,7 @@ function screenHome() {
       <div class="card hl status-card">
         <p class="mono gold">2027 Champion</p>
         <h2>${esc(chef ? chef.name : "Course " + s.reveal.course)}</h2>
-        <p class="dim">${esc(chef ? chef.program : "")}${chef && chef.program ? " · " : ""}Course ${s.reveal.course}: ${esc(courseName(s.reveal.course))}</p>
+        <p class="dim">${esc(chef ? chef.program : "")}${chef && chef.program ? " · " : ""}${esc(courseName(s.reveal.course))}</p>
         <div class="row"><a class="btn btn-silver btn-sm" href="#/vote">See the results</a><a class="btn btn-ghost btn-sm" href="#/chefs">Meet every chef</a></div>
       </div>`;
   } else if (s.voting === "open") {
@@ -228,7 +228,7 @@ function screenHome() {
       <div class="card hl status-card">
         <p class="mono gold">Voting is open</p>
         <h2>${mine ? "Your vote is in" : "Which plate was best?"}</h2>
-        <p class="dim">${mine ? `You voted for course ${mine}: ${esc(courseName(mine))}. You can change it until voting closes.` : "Pick your favorite of the ten courses. One vote per guest."}</p>
+        <p class="dim">${mine ? `You voted for ${esc(courseName(mine))}. You can change it until voting closes.` : "Pick your favorite of the ten courses. One vote per guest."}</p>
         <div class="row"><a class="btn btn-silver btn-sm" href="#/vote">${mine ? "Change my vote" : "Vote now"}</a></div>
       </div>`;
   } else if (s.voting === "closed") {
@@ -300,7 +300,7 @@ function screenHome() {
     </div>
     <div class="section-h"><h2>Tonight</h2></div>
     <div class="tiles">
-      ${tile("#/auction", "gavel", "Silent auction", `${LOTS.length} lots · ${s.auction === "open" ? "bidding open" : s.auction === "closed" ? "closed" : "opens at doors"}`)}
+      ${tile("#/auction", "gavel", "Silent auction", `${LOTS.filter((l) => !l.hidden).length} lots · ${s.auction === "open" ? "bidding open" : s.auction === "closed" ? "closed" : "opens at doors"}`)}
       ${tile("#/vote", "vote", "Vote", s.reveal ? "Results are in" : s.voting === "open" ? "Open now" : "After the last course")}
       ${tile("#/schedule", "clock", "Schedule", "Three days, hour by hour")}
       ${tile("#/chefs", "chef", "The chefs", s.reveal ? "Revealed" : "Ten kitchens, cooked blind")}
@@ -431,7 +431,7 @@ function screenVote() {
       <div class="trophy-box" id="trophy-vote" style="height:min(40svh,340px)"></div>
       <div class="card hl" style="text-align:center">
         <h2 style="margin-bottom:2px">${esc(chef ? chef.name : "Course " + s.reveal.course)}</h2>
-        <p class="dim" style="margin:0">${esc(chef ? chef.program : "")}${chef && chef.program ? " · " : ""}Course ${s.reveal.course}: ${esc(courseName(s.reveal.course))}</p>
+        <p class="dim" style="margin:0">${esc(chef ? chef.program : "")}${chef && chef.program ? " · " : ""}${esc(courseName(s.reveal.course))}</p>
       </div>
       <div class="card"><p class="mono">Every course, unmasked</p>
         <ol class="results" style="list-style:none;margin:0;padding:0">
@@ -498,7 +498,7 @@ function screenChefs() {
             <h3>${esc(c.name)}</h3>
             <span class="fine">${esc(c.program)}${c.city ? " · " + esc(c.city) : ""}</span>
             <p>${esc(c.bio)}</p>
-            ${revealed ? `<span class="tag ${champ ? "now" : "gold"}">${champ ? "Champion · " : ""}Course ${c.course}: ${esc(courseName(c.course))}</span>` : `<span class="tag">Course revealed at the close</span>`}
+            ${revealed ? `<span class="tag ${champ ? "now" : "gold"}">${champ ? "Champion · " : ""}${esc(courseName(c.course))}</span>` : `<span class="tag">Course revealed at the close</span>`}
           </div>
         </article>`;
       }).join("")}
